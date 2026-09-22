@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { PageType } from '../types';
-import { SERVICES, COMPANY_INFO } from '../data/companyData';
+import { SERVICES, COMPANY_INFO, formatWhatsAppUrl } from '../data/companyData';
 import { PageHeaderBanner } from '../components/PageHeaderBanner';
+import { Toast } from '../components/Toast';
+import { AnimatedCheck } from '../components/AnimatedCheck';
 import { 
   Calculator, 
   CheckCircle2, 
@@ -46,6 +48,7 @@ export const QuotePage: React.FC<QuotePageProps> = ({
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [quoteId, setQuoteId] = useState<string>('');
+  const [showToast, setShowToast] = useState<boolean>(false);
 
   useEffect(() => {
     if (initialServiceId && !selectedServices.includes(initialServiceId)) {
@@ -109,6 +112,7 @@ export const QuotePage: React.FC<QuotePageProps> = ({
     const newId = `IS-${Math.floor(100000 + Math.random() * 900000)}`;
     setQuoteId(newId);
     setSubmitted(true);
+    setShowToast(true);
 
     const summary = `
 *QUOTATION REQUEST - INNOVATIVE SOLUTIONS*
@@ -129,8 +133,7 @@ Office: Shop 3, Badhella Arcade Mall, Mutare
 Hotlines: 0780 699 988 / 0771 445 642
     `.trim();
 
-    const encoded = encodeURIComponent(summary);
-    window.open(`https://wa.me/263780699988?text=${encoded}`, '_blank');
+    window.open(formatWhatsAppUrl(summary), '_blank');
     window.scrollTo({ top: 150, behavior: 'smooth' });
   };
 
@@ -156,12 +159,12 @@ Hotlines: 0780 699 988 / 0771 445 642
   const copyToClipboard = () => {
     navigator.clipboard.writeText(quoteSummaryText);
     setCopied(true);
+    setShowToast(true);
     setTimeout(() => setCopied(false), 2500);
   };
 
   const sendToWhatsApp = () => {
-    const encoded = encodeURIComponent(quoteSummaryText);
-    window.open(`https://wa.me/263780699988?text=${encoded}`, '_blank');
+    window.open(formatWhatsAppUrl(quoteSummaryText), '_blank');
   };
 
   return (
@@ -506,12 +509,14 @@ Hotlines: 0780 699 988 / 0771 445 642
           <div className="max-w-2xl mx-auto bg-slate-900 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-xl space-y-5">
             
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div>
-                <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Quotation Successfully Prepared</span>
-                </span>
-                <h2 className="text-xl font-bold text-white mt-0.5">Official Estimate Receipt</h2>
+              <div className="flex items-center gap-3">
+                <AnimatedCheck size={40} />
+                <div>
+                  <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+                    <span>Quotation Successfully Prepared</span>
+                  </span>
+                  <h2 className="text-xl font-bold text-white mt-0.5">Official Estimate Receipt</h2>
+                </div>
               </div>
               <div className="text-right">
                 <span className="text-[10px] text-slate-400 font-mono">Reference ID</span>
@@ -598,6 +603,16 @@ Hotlines: 0780 699 988 / 0771 445 642
         )}
 
       </section>
+
+      {/* Subtle Toast Notification */}
+      <Toast
+        isOpen={showToast}
+        onClose={() => setShowToast(false)}
+        title="Quotation Generated Successfully!"
+        message={`Reference #${quoteId || 'NEW'} prepared for ${clientName}. WhatsApp chat has been configured with our engineers.`}
+        actionText="Send via WhatsApp"
+        onAction={sendToWhatsApp}
+      />
 
     </div>
   );

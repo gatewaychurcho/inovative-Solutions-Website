@@ -10,6 +10,7 @@ import {
   formatWhatsAppUrl
 } from '../data/companyData';
 import { Testimonials } from '../components/Testimonials';
+import { CompanyStats } from '../components/CompanyStats';
 import { 
   ArrowRight, 
   Phone, 
@@ -320,6 +321,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           ))}
         </div>
       </section>
+
+      {/* =========================================================================
+          SECTION 2.3: COMPANY STATS & MEASURABLE IMPACT (RECHARTS)
+         ========================================================================= */}
+      <CompanyStats onNavigate={onNavigate} />
 
       {/* =========================================================================
           SECTION 2.5: VERIFIED CLIENT REVIEWS & TESTIMONIALS

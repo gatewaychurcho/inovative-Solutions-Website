@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { PageType } from '../types';
 import { COMPANY_INFO, SERVICES, formatWhatsAppUrl } from '../data/companyData';
 import { PageHeaderBanner } from '../components/PageHeaderBanner';
+import { Toast } from '../components/Toast';
+import { AnimatedCheck } from '../components/AnimatedCheck';
 import { 
   Phone, 
   Mail, 
@@ -25,6 +27,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
   const [subject, setSubject] = useState('Web Development');
   const [message, setMessage] = useState('');
   const [isSent, setIsSent] = useState(false);
+  const [toastInfo, setToastInfo] = useState<{ open: boolean; title: string; message: string }>({
+    open: false,
+    title: '',
+    message: ''
+  });
 
   // Email section state
   const [emailSubject, setEmailSubject] = useState('');
@@ -42,12 +49,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     
     window.open(formatWhatsAppUrl(formattedMessage), '_blank');
     setIsSent(true);
+    setToastInfo({
+      open: true,
+      title: 'Inquiry Dispatched Successfully!',
+      message: `WhatsApp chat opened for ${name} regarding ${subject}.`
+    });
   };
 
   const handleEmailSectionSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const mailtoUrl = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(emailSubject || 'Inquiry from Website')}&body=${encodeURIComponent(`From: ${emailSender}\n\n${emailBody}`)}`;
     window.location.href = mailtoUrl;
+    setToastInfo({
+      open: true,
+      title: 'Email Client Opened!',
+      message: `Drafting message to ${COMPANY_INFO.email}`
+    });
   };
 
   return (
@@ -302,9 +319,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                 </div>
               </form>
             ) : (
-              <div className="py-8 text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-6 h-6" />
+              <div className="py-8 text-center space-y-4">
+                <div className="flex justify-center mx-auto">
+                  <AnimatedCheck size={52} />
                 </div>
                 <h3 className="text-lg font-bold text-white">Opening WhatsApp for {name}...</h3>
                 <p className="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
@@ -350,6 +367,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
         </div>
       </section>
+
+      {/* Toast Notification */}
+      <Toast
+        isOpen={toastInfo.open}
+        onClose={() => setToastInfo(prev => ({ ...prev, open: false }))}
+        title={toastInfo.title}
+        message={toastInfo.message}
+      />
 
     </div>
   );
