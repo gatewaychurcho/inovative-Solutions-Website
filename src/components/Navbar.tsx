@@ -190,9 +190,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
 
                     {/* Services Dropdown */}
                     {servicesDropdownOpen && (
-                      <div className="absolute top-full left-0 w-[540px] mt-1 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-4 grid grid-cols-2 gap-2 animate-in fade-in slide-in-from-top-2 duration-150 z-50">
+                      <div className="absolute top-full left-0 w-[560px] max-h-[85vh] overflow-y-auto mt-1 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-4 grid grid-cols-2 gap-2 animate-in fade-in slide-in-from-top-2 duration-150 z-50">
                         <div className="col-span-2 pb-2 mb-1 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                          <span className="font-semibold text-orange-400 tracking-wider uppercase">Our 8 Core Services</span>
+                          <span className="font-semibold text-orange-400 tracking-wider uppercase">Our {SERVICES.length} Core Services</span>
                           <span>Innovate • Solve • Grow</span>
                         </div>
                         {SERVICES.map((s) => (
@@ -296,7 +296,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                     <span className="text-[#ea580c]">•</span>
                     <span>{item.label}</span>
                   </div>
-                  {item.hasDropdown && <span className="text-[10px] text-orange-400 uppercase">8 Services</span>}
+                  {item.hasDropdown && <span className="text-[10px] text-orange-400 uppercase">{SERVICES.length} Services</span>}
                 </button>
               ))}
 

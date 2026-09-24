@@ -19,7 +19,9 @@ import {
   Wrench, 
   ChevronRight, 
   FileText,
-  MessageCircle
+  MessageCircle,
+  Megaphone,
+  Share2
 } from 'lucide-react';
 
 interface ServicesPageProps {
@@ -47,6 +49,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       case 'Briefcase': return <Briefcase className={className} />;
       case 'LineChart': return <LineChart className={className} />;
       case 'Cpu': return <Cpu className={className} />;
+      case 'Megaphone': return <Megaphone className={className} />;
+      case 'Share2': return <Share2 className={className} />;
       default: return <Sparkles className={className} />;
     }
   };
@@ -61,10 +65,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       {/* Background Video Header Banner */}
       <PageHeaderBanner
         currentPage="services"
-        badge="8 Core Capabilities"
+        badge={`${SERVICES.length} Core Capabilities`}
         title="Our Comprehensive Digital"
         highlightedWord="Services"
-        subtitle="End-to-end web engineering, retail POS software, graphic design, and performance digital marketing."
+        subtitle="End-to-end web engineering, retail POS software, graphic design, social media management, and performance digital marketing."
         onNavigate={onNavigate}
       />
 
@@ -76,7 +80,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           <div className="lg:col-span-4 space-y-1.5 bg-slate-900 border border-slate-800 rounded-xl p-2.5 shadow-sm">
             <div className="p-2 border-b border-slate-800 flex items-center justify-between">
               <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Select a Service</span>
-              <span className="text-[10px] text-orange-400 font-mono">08 Disciplines</span>
+              <span className="text-[10px] text-orange-400 font-mono">{SERVICES.length.toString().padStart(2, '0')} Disciplines</span>
             </div>
 
             <div className="space-y-1">

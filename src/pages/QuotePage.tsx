@@ -84,6 +84,8 @@ export const QuotePage: React.FC<QuotePageProps> = ({
 
     if (selectedServices.includes('small-marketing')) total += 180;
     if (selectedServices.includes('grand-marketing')) total += 450;
+    if (selectedServices.includes('digital-marketing')) total += 250;
+    if (selectedServices.includes('social-media-management')) total += 190;
     if (selectedServices.includes('analytics')) total += 120;
     if (selectedServices.includes('business-management')) total += 220;
     if (selectedServices.includes('software-development')) total += 600;

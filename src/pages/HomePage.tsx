@@ -42,7 +42,9 @@ import {
   Building2,
   GraduationCap,
   Wrench,
-  Stethoscope
+  Stethoscope,
+  Megaphone,
+  Share2
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -97,6 +99,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       case 'Briefcase': return <Briefcase className={className} />;
       case 'LineChart': return <LineChart className={className} />;
       case 'Cpu': return <Cpu className={className} />;
+      case 'Megaphone': return <Megaphone className={className} />;
+      case 'Share2': return <Share2 className={className} />;
       default: return <Sparkles className={className} />;
     }
   };
@@ -272,8 +276,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        {/* Grid of the 8 Services */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Grid of the 10 Services */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {SERVICES.map((service) => (
             <div
               key={service.id}

@@ -313,6 +313,54 @@ export const SERVICES: ServiceItem[] = [
     ],
     technologies: ["Node.js", "Express", "PostgreSQL", "React", "TypeScript", "Docker", "REST APIs"],
     idealFor: "Enterprises, logistics providers, educational institutions, healthcare clinics, and innovative startups."
+  },
+  {
+    id: "digital-marketing",
+    number: "09",
+    title: "Digital Marketing",
+    shortDesc: "High-ROI Google Ads, search engine marketing, high-converting sales funnels, and targeted lead campaigns.",
+    fullDesc: "Accelerate your business revenue with targeted performance digital marketing. We plan, execute, and optimize conversion-focused paid advertising across Google Search, YouTube, Meta Ads, and regional digital networks. We build end-to-end sales funnels with WhatsApp lead capture, landing page conversion rate optimization, and transparent ROI reporting.",
+    iconName: "Megaphone",
+    badge: "High ROI",
+    benefits: [
+      "Generate qualified phone calls, walk-in inquiries, and direct WhatsApp leads",
+      "Dominate high-intent Google Search keywords when customers look for your services in Zimbabwe",
+      "Precise audience retargeting that converts hesitant window-shoppers into paying buyers",
+      "Transparent return-on-ad-spend (ROAS) tracking with weekly performance dashboards"
+    ],
+    deliverables: [
+      "Google Ads (Search, Display & Local Map Campaigns)",
+      "High-Conversion Landing Page & Sales Funnel Design",
+      "Direct WhatsApp Lead-Generation Automations",
+      "Audience Retargeting & Custom Lookalike Pixels",
+      "Weekly ROAS, Cost-per-Lead & Revenue Attribution Reports"
+    ],
+    technologies: ["Google Ads", "Meta Ads Manager", "Google Tag Manager", "Looker Studio", "WhatsApp Business Cloud", "Search Console"],
+    idealFor: "Retailers, schools, clinics, real estate agencies, manufacturers, and service contractors wanting predictable inbound inquiries."
+  },
+  {
+    id: "social-media-management",
+    number: "10",
+    title: "Social Media Management",
+    shortDesc: "End-to-end content creation, daily posting schedules, community engagement, and brand growth across all platforms.",
+    fullDesc: "Transform your social channels into dynamic customer acquisition engines. We handle your complete social media footprint across Facebook, Instagram, TikTok, LinkedIn, and WhatsApp Channels. From scroll-stopping graphics and high-engagement short-form video reels to content calendar planning, proactive direct message management, and reputation monitoring.",
+    iconName: "Share2",
+    badge: "Brand Growth",
+    benefits: [
+      "Consistent, professional posting schedule without taking up your internal team's time",
+      "Scroll-stopping graphics, promotional reels, and engaging copywriting that sparks conversations",
+      "Rapid response management to customer DMs, inquiries, and comments",
+      "Strategic audience growth building authentic community trust and brand loyalty"
+    ],
+    deliverables: [
+      "Monthly Content Strategy & Editorial Calendar",
+      "High-Impact Graphics & Short-Form Video Reels (TikTok/Instagram)",
+      "Daily Multi-Platform Publishing (Facebook, IG, LinkedIn, TikTok)",
+      "Active DM & Comment Inquiries Management",
+      "Monthly Audience Growth & Engagement Analytics Report"
+    ],
+    technologies: ["Meta Business Suite", "CapCut Pro", "Adobe Premiere", "Canva Pro", "Hootsuite", "TikTok Creator Studio"],
+    idealFor: "Brands, retailers, schools, hospitality venues, churches, corporate firms, and influencers seeking a vibrant, credible online presence."
   }
 ];
 
@@ -445,6 +493,20 @@ export const SPECIALIZED_PACKAGES = [
       "Google Business Profile Boost",
       "Conversion Tracking & Weekly Reports",
       "Direct WhatsApp Lead Routing"
+    ]
+  },
+  {
+    id: "social-media-growth",
+    title: "Monthly Social Media Management & Content",
+    tagline: "Hands-off social dominance with daily engaging content",
+    price: 180,
+    features: [
+      "12-16 Custom Branded Posts & Carousels / Month",
+      "4 High-Engagement Short-Form Video Reels",
+      "Facebook, Instagram, LinkedIn & TikTok Publishing",
+      "Daily DM & Comment Inquiries Response Support",
+      "Strategic Hashtag & Audience Growth Optimization",
+      "Monthly Performance & Follower Analytics Report"
     ]
   }
 ];
