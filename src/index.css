@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: 'Bastliga One';
+  src: local('Bastliga One'), local('BastligaOne'), local('Bastlga one'), local('BastlgaOne');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bastlga one';
+  src: local('Bastliga One'), local('BastligaOne'), local('Bastlga one'), local('BastlgaOne');
+  font-display: swap;
+}
+
+.font-bastliga {
+  font-family: 'Bastliga One', 'Bastlga one', 'Alex Brush', 'Great Vibes', 'Dancing Script', 'Caveat', cursive;
+}

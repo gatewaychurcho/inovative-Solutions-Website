@@ -167,20 +167,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </span>
           </h1>
 
-          {/* Centered WhatsApp Hotline Pill Button matching Screenshot 1 & 2 */}
+          {/* WhatsApp Hotline Button */}
           <div className="pt-2 flex justify-center">
             <button
-              onClick={() => openWhatsApp("Hello Innovative Solutions! I am contacting you directly from your website hero.")}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-500/30 transition-all transform hover:scale-105 active:scale-95"
+              onClick={() => openWhatsApp("Hello Innovative Solutions! I am contacting you directly from your website.")}
+              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-500/25 transition-all active:translate-y-px"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
-              <span>0780 699 988</span>
+              <span>0713 475 131 (WhatsApp & Calls)</span>
             </button>
           </div>
 
-          {/* Orange Vertical Accent Line descending from button */}
+          {/* Orange Accent Line */}
           <div className="pt-2 flex justify-center">
-            <div className="w-[2px] h-14 bg-gradient-to-b from-[#ea580c] via-orange-500/50 to-transparent" />
+            <div className="w-[2px] h-12 bg-gradient-to-b from-[#ea580c] via-orange-500/40 to-transparent" />
           </div>
 
         </div>
@@ -248,8 +248,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             {/* Standard 4: Rapid 3-5 Day Delivery */}
             <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-orange-500/40 transition-colors">
-              <div className="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-2.5 text-purple-400">
-                <Sparkles className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-2.5 text-orange-400">
+                <Clock className="w-4 h-4" />
               </div>
               <h4 className="text-xs font-bold text-white mb-1">3–5 Day Delivery</h4>
               <p className="text-[11px] text-slate-400 leading-relaxed">
@@ -265,8 +265,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
          ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center space-y-2 mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-semibold">
-            <span>Specialist Capabilities</span>
+          <div className="text-[11px] font-mono tracking-widest text-orange-400 uppercase font-semibold">
+            [ 10 CORE SPECIALIST DISCIPLINES ]
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
             Comprehensive Digital & IT Solutions
@@ -483,10 +483,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={() => openWhatsApp("Hello Innovative Solutions! I have a project inquiry and would like to request a quick quote.")}
-                className="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-emerald-950/40 transition-colors"
+                className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors active:translate-y-px"
               >
                 <MessageCircle className="w-3.5 h-3.5 fill-white" />
-                <span>WhatsApp 0780 699 988</span>
+                <span>WhatsApp 0713 475 131</span>
               </button>
             </div>
           </div>
@@ -497,12 +497,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           SECTION 5: MUTARE OFFICE LOCATION & DIRECTORY (FROM FLYER)
          ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           <div className="lg:col-span-6 space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-semibold">
-              <MapPin className="w-3 h-3" />
-              <span>Mutare Headquarters & Office</span>
+            <div className="text-[11px] font-mono tracking-widest text-orange-400 uppercase font-semibold flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5" />
+              <span>[ MUTARE HEADQUARTERS & PHYSICAL STUDIO ]</span>
             </div>
 
             <h2 className="text-2xl font-bold text-white">
@@ -524,7 +524,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-orange-500 shrink-0" />
-                <span>Direct Hotlines: <strong>0780 699 988</strong> / <strong>0771 445 642</strong></span>
+                <span>Direct Hotlines: <strong className="text-white">0713 475 131</strong> / <strong className="text-white">0771 445 642</strong></span>
               </div>
             </div>
 

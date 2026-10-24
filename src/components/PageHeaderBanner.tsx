@@ -37,10 +37,8 @@ export const PageHeaderBanner: React.FC<PageHeaderBannerProps> = ({
         </video>
 
         {/* Cinematic Gradient Overlays for High Contrast Text Readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/85" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/70" />
-        {/* Subtle orange ambient glow */}
-        <div className="absolute -top-24 left-1/4 w-96 h-48 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-transparent to-slate-950/80" />
       </div>
 
       {/* Content Container */}
@@ -48,20 +46,20 @@ export const PageHeaderBanner: React.FC<PageHeaderBannerProps> = ({
         <div className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-3">
           
           {/* Breadcrumbs with subtle dot separator */}
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-slate-400">
+          <div className="flex items-center gap-2 text-xs font-medium tracking-wider text-slate-400">
             <button 
               onClick={() => onNavigate('home')}
-              className="hover:text-orange-400 transition-colors text-slate-400"
+              className="hover:text-orange-400 transition-colors text-slate-400 uppercase text-[11px] font-mono"
             >
               Home
             </button>
-            <span className="text-orange-500 font-bold">•</span>
-            <span className="text-orange-400 capitalize">{currentPage}</span>
+            <span className="text-slate-600 font-mono">/</span>
+            <span className="text-orange-400 capitalize text-[11px] font-mono">{currentPage}</span>
             {badge && (
               <>
-                <span className="text-slate-600 hidden sm:inline">•</span>
-                <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/25 text-orange-400 text-[10px] font-bold">
-                  {badge}
+                <span className="text-slate-700 hidden sm:inline font-mono">/</span>
+                <span className="hidden sm:inline-block font-mono text-slate-400 text-[11px]">
+                  [ {badge} ]
                 </span>
               </>
             )}

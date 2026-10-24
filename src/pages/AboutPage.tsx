@@ -88,9 +88,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           
           {/* Left Column: Narrative & Mission */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-semibold uppercase tracking-wider">
+            <div className="text-[11px] font-mono tracking-widest text-orange-400 uppercase font-semibold flex items-center gap-1.5">
               <Award className="w-3.5 h-3.5" />
-              <span>Our Zimbabwe Mission</span>
+              <span>[ OUR ZIMBABWE MISSION · MUTARE FOUNDED ]</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">

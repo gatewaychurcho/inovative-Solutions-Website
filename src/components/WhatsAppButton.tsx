@@ -54,7 +54,7 @@ export const WhatsAppButton: React.FC = () => {
               <label className="text-[10px] font-medium text-slate-400 block mb-1">WhatsApp / Phone Number</label>
               <input
                 type="tel"
-                placeholder="e.g. 0780 699 988"
+                placeholder="e.g. 0713 475 131"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-orange-500"

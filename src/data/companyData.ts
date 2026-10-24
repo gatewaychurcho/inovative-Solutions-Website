@@ -8,7 +8,7 @@ import {
   ClientItem
 } from '../types';
 
-export const WHATSAPP_NUMBER = "263780699988";
+export const WHATSAPP_NUMBER = "263713475131";
 export const WHATSAPP_SECONDARY = "263771445642";
 
 /**
@@ -28,12 +28,17 @@ export const formatWhatsAppUrl = (message?: string, phone: string = WHATSAPP_NUM
 export const SOCIAL_LINKS = {
   github: "https://github.com/mrjuice01",
   instagram: "https://instagram.com/mr_juice7",
-  whatsapp: "https://wa.me/263780699988",
-  whatsappNumber: "0780 699 988",
-  phoneCall: "+263780699988",
+  whatsapp: "https://wa.me/263713475131",
+  whatsappNumber: "0713 475 131",
+  phoneCall: "+263713475131",
   phoneSecondary: "+263771445642",
-  email: "mrjuice017@gmail.com"
+  email: "mrjuice017@gmail.com",
+  ecocashNumber: "0788 891 194",
+  ecocashRaw: "0788891194"
 };
+
+export const ECOCASH_NUMBER = "0788 891 194";
+export const ECOCASH_RAW = "0788891194";
 
 export const COMPANY_INFO: CompanyContact = {
   name: "Innovative Solutions",
@@ -43,7 +48,7 @@ export const COMPANY_INFO: CompanyContact = {
   motto: "Innovate • Solve • Grow",
   missionStatement: "We help businesses build a strong digital presence, attract more customers, and achieve sustainable growth through modern web engineering, bespoke software, and POS retail automation. Available online anytime, anywhere worldwide.",
   phones: [
-    { number: "0780 699 988", label: "Direct Sales & WhatsApp", primary: true },
+    { number: "0713 475 131", label: "Official WhatsApp & Sales", primary: true },
     { number: "0771 445 642", label: "Technical & On-site Support", primary: false }
   ],
   email: "mrjuice017@gmail.com",
@@ -925,6 +930,6 @@ export const FAQS = [
   },
   {
     q: "Do you provide post-launch support and warranty?",
-    a: "Yes! Every website and software deployment includes our 3-Month Comprehensive Warranty and ongoing support. If you ever need updates, troubleshooting, or staff refresher training, our 24/7 online hotlines (0780 699 988 / 0771 445 642) and walk-in headquarters are available."
+    a: "Yes! Every website and software deployment includes our 3-Month Comprehensive Warranty and ongoing support. If you ever need updates, troubleshooting, or staff refresher training, our 24/7 online hotlines (0713 475 131 / 0771 445 642) and walk-in headquarters are available."
   }
 ];

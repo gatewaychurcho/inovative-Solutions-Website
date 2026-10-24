@@ -112,7 +112,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             <div className="pt-2 border-t border-slate-800 px-2 text-[11px] text-slate-400 space-y-1">
               <div>Need direct advice?</div>
               <a 
-                href="https://wa.me/263780699988"
+                href={formatWhatsAppUrl("Hello! I would like direct engineering advice for my business.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1"
