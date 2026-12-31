@@ -38,17 +38,17 @@ export const Toast: React.FC<ToastProps> = ({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-          className="fixed bottom-6 right-4 sm:right-6 z-50 max-w-sm w-[calc(100vw-2rem)] sm:w-auto bg-slate-900/95 border border-emerald-500/40 rounded-xl shadow-2xl shadow-emerald-950/40 backdrop-blur-md overflow-hidden"
+          className="fixed bottom-6 right-4 sm:right-6 z-50 max-w-sm w-[calc(100vw-2rem)] sm:w-auto bg-[#141414]/95 border border-[#FF932E]/40 rounded-2xl shadow-2xl backdrop-blur-md overflow-hidden"
           role="status"
           aria-live="polite"
         >
           {/* Subtle top accent bar */}
-          <div className="h-1 w-full bg-slate-800">
+          <div className="h-1 w-full bg-white/10">
             <motion.div
               initial={{ width: '100%' }}
               animate={{ width: '0%' }}
               transition={{ duration: duration / 1000, ease: 'linear' }}
-              className="h-full bg-gradient-to-r from-emerald-500 to-teal-400"
+              className="h-full bg-brand-gradient"
             />
           </div>
 

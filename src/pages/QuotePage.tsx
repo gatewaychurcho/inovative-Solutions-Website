@@ -338,7 +338,7 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
   };
 
   return (
-    <div className="w-full space-y-10 pb-16">
+    <div className="w-full bg-black text-neutral-100 pb-20">
       
       {/* Print-specific style tag so only the quotation document prints */}
       <style>{`
@@ -372,30 +372,30 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
         onNavigate={onNavigate}
       />
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 pt-12">
         
         {/* Top Control Bar: Mode Switcher & Quick Actions */}
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#111111] border border-white/10 rounded-2xl p-3.5 mb-8 flex flex-wrap items-center justify-between gap-3">
           
           {/* Segmented View Mode Switcher */}
-          <div className="flex items-center gap-1 p-1 bg-slate-950 rounded-lg border border-slate-800">
+          <div className="flex items-center gap-1 p-1 bg-black rounded-full border border-white/10">
             <button
               onClick={() => setActiveView('builder')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
                 activeView === 'builder'
-                  ? 'bg-slate-800 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#222222] text-white'
+                  : 'text-neutral-400 hover:text-white'
               }`}
             >
-              <Sliders className="w-3.5 h-3.5 text-orange-400" />
+              <Sliders className="w-3.5 h-3.5 text-[#FF932E]" />
               <span>1. Configure Scope</span>
             </button>
             <button
               onClick={() => setActiveView('document')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 activeView === 'document'
-                  ? 'bg-orange-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-brand-gradient text-white'
+                  : 'text-neutral-400 hover:text-white'
               }`}
             >
               <FileCheck className="w-3.5 h-3.5" />
@@ -408,7 +408,7 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
             <button
               onClick={handleDownloadPdf}
               disabled={isGeneratingPdf}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold transition-all shadow-sm active:translate-y-px"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-gradient disabled:opacity-60 text-white text-xs font-semibold transition-all cursor-pointer"
               title="Download official PDF document"
             >
               <Download className="w-3.5 h-3.5" />
@@ -417,19 +417,19 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
 
             <button
               onClick={handlePrint}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors border border-slate-700"
+              className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-neutral-200 text-xs font-medium transition-colors border border-white/10 cursor-pointer"
               title="Print document"
             >
-              <Printer className="w-3.5 h-3.5 text-slate-400" />
+              <Printer className="w-3.5 h-3.5 text-neutral-400" />
               <span>Print</span>
             </button>
 
             <button
               onClick={sendToWhatsApp}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-400 hover:text-emerald-300 text-xs font-bold transition-colors border border-emerald-500/40"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-black text-xs font-semibold transition-colors border border-[#25D366]/35 cursor-pointer"
               title="Share quotation request proposal via WhatsApp to 0713 475 131"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+              <MessageCircle className="w-3.5 h-3.5" />
               <span>Share on WhatsApp</span>
             </button>
           </div>
@@ -438,32 +438,32 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
 
         {/* VIEW 1: INTERACTIVE BUILDER */}
         {activeView === 'builder' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             {/* Left 8 Cols: Configurator Form */}
-            <div className="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-7 space-y-6">
+            <div className="lg:col-span-8 bg-[#111111] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-7">
               
-              <div className="border-b border-slate-800 pb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="border-b border-white/10 pb-5 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-lg font-bold text-white">Project Scope Configurator</h2>
-                  <p className="text-xs text-slate-400">Select services, specific tiers, and add-ons to generate your formal quote.</p>
+                  <h2 className="text-xl font-display font-semibold text-white">Project Scope Configurator</h2>
+                  <p className="text-xs sm:text-sm text-neutral-400 mt-0.5">Select services, specific tiers, and add-ons to generate your formal quote.</p>
                 </div>
-                <div className="text-[11px] font-mono text-orange-400 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">
+                <div className="text-xs font-display text-[#FF932E] bg-black px-3 py-1 rounded-full border border-white/10">
                   Ref #{quoteId}
                 </div>
               </div>
 
               {/* STEP 1: Core Services Selection */}
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 <div className="flex items-center justify-between">
-                  <div className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <span className="font-mono text-orange-400">01.</span>
+                  <div className="text-xs font-display font-semibold text-white uppercase tracking-[0.16em] flex items-center gap-2">
+                    <span className="text-[#FF932E]">01.</span>
                     <span>Select Core Disciplines</span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400">{selectedServices.length} Selected</span>
+                  <span className="text-xs text-neutral-400">{selectedServices.length} Selected</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {SERVICES.map((s) => {
                     const isSelected = selectedServices.includes(s.id);
                     return (
@@ -471,23 +471,23 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
                         key={s.id}
                         type="button"
                         onClick={() => toggleService(s.id)}
-                        className={`flex items-start gap-3 p-3 rounded-lg border text-left transition-all ${
+                        className={`flex items-start gap-3 p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-orange-500/10 border-orange-500/60 text-white'
-                            : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
+                            ? 'bg-[#FF932E]/10 border-[#FF932E]/60 text-white'
+                            : 'bg-black border-white/[0.08] text-neutral-300 hover:border-white/25'
                         }`}
                       >
                         <div className={`w-4 h-4 rounded flex items-center justify-center shrink-0 mt-0.5 ${
-                          isSelected ? 'bg-orange-500 text-white' : 'border border-slate-700 bg-slate-900'
+                          isSelected ? 'bg-[#FF932E] text-black' : 'border border-white/20 bg-[#181818]'
                         }`}>
                           {isSelected && <Check className="w-3 h-3" />}
                         </div>
-                        <div className="min-w-0">
-                          <div className="text-xs font-semibold text-slate-100 flex items-center justify-between">
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs font-semibold text-neutral-100 flex items-center justify-between">
                             <span className="truncate">{s.title}</span>
-                            <span className="text-[10px] font-mono text-orange-400 shrink-0 ml-1">#{s.number}</span>
+                            <span className="text-[11px] font-display text-[#FF932E] shrink-0 ml-1">{s.number}</span>
                           </div>
-                          <div className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">{s.shortDesc}</div>
+                          <div className="text-[11px] text-neutral-400 line-clamp-1 mt-0.5">{s.shortDesc}</div>
                         </div>
                       </button>
                     );
@@ -496,17 +496,17 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
               </div>
 
               {/* STEP 2: Scopes & Options */}
-              <div className="space-y-4 pt-4 border-t border-slate-800">
-                <div className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                  <span className="font-mono text-orange-400">02.</span>
+              <div className="space-y-4 pt-5 border-t border-white/10">
+                <div className="text-xs font-display font-semibold text-white uppercase tracking-[0.16em] flex items-center gap-2">
+                  <span className="text-[#FF932E]">02.</span>
                   <span>Technical Tiers & Hardware Options</span>
                 </div>
 
                 {/* Web Tier Selector */}
                 {selectedServices.includes('web-development') && (
-                  <div className="space-y-2 p-3.5 rounded-lg bg-slate-950 border border-slate-800">
-                    <label className="text-xs font-semibold text-orange-400">Website Package Level:</label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div className="space-y-2.5 p-4 rounded-xl bg-black border border-white/[0.08]">
+                    <label className="text-xs font-semibold text-[#FF932E]">Website Package Level:</label>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       {[
                         { id: 'basic', label: 'Starter', price: '$199', desc: '1-3 Pages' },
                         { id: 'standard', label: 'Standard', price: '$399', desc: '5-8 Pages + CMS' },
@@ -517,15 +517,15 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
                           key={tier.id}
                           type="button"
                           onClick={() => setWebsiteTier(tier.id)}
-                          className={`p-2 rounded-lg border text-left transition-all ${
+                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                             websiteTier === tier.id
-                              ? 'bg-orange-500/15 border-orange-500 text-white'
-                              : 'bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700'
+                              ? 'bg-[#FF932E]/15 border-[#FF932E] text-white'
+                              : 'bg-[#111111] border-white/[0.08] text-neutral-400 hover:border-white/25'
                           }`}
                         >
-                          <div className="text-xs font-bold text-slate-200">{tier.label}</div>
-                          <div className="text-[11px] font-mono text-orange-400">{tier.price}</div>
-                          <div className="text-[10px] text-slate-500 mt-0.5">{tier.desc}</div>
+                          <div className="text-xs font-semibold text-neutral-100">{tier.label}</div>
+                          <div className="text-xs font-display font-semibold text-[#FF932E] mt-0.5">{tier.price}</div>
+                          <div className="text-[11px] text-neutral-500 mt-0.5">{tier.desc}</div>
                         </button>
                       ))}
                     </div>
@@ -534,21 +534,21 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
 
                 {/* POS Details */}
                 {selectedServices.includes('pos-installation') && (
-                  <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 space-y-3">
-                    <div className="text-xs font-semibold text-orange-400">Point of Sale (POS) Stations</div>
+                  <div className="p-4 rounded-xl bg-black border border-white/[0.08] space-y-3">
+                    <div className="text-xs font-semibold text-[#FF932E]">Point of Sale (POS) Stations</div>
                     
                     <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-                      <span className="text-slate-300">Active Checkout Stations / Tills:</span>
+                      <span className="text-neutral-300">Active Checkout Stations / Tills:</span>
                       <div className="flex items-center gap-1.5">
                         {[1, 2, 3, 4, 5].map((num) => (
                           <button
                             key={num}
                             type="button"
                             onClick={() => setPosCounters(num)}
-                            className={`w-7 h-7 rounded text-xs font-mono font-bold transition-colors ${
+                            className={`w-8 h-8 rounded-full text-xs font-display font-semibold transition-colors cursor-pointer ${
                               posCounters === num
-                                ? 'bg-orange-600 text-white'
-                                : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
+                                ? 'bg-brand-gradient text-white'
+                                : 'bg-[#181818] border border-white/10 text-neutral-400 hover:text-white'
                             }`}
                           >
                             {num}
@@ -557,12 +557,12 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
                       </div>
                     </div>
 
-                    <label className="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer pt-1 border-t border-slate-850">
+                    <label className="flex items-center gap-2.5 text-xs text-neutral-300 cursor-pointer pt-2 border-t border-white/[0.08]">
                       <input
                         type="checkbox"
                         checked={needsPosHardware}
                         onChange={(e) => setNeedsPosHardware(e.target.checked)}
-                        className="w-3.5 h-3.5 rounded text-orange-500 accent-orange-500"
+                        className="w-4 h-4 rounded accent-[#FF932E]"
                       />
                       <span>Include thermal receipt printer and barcode scanner hardware sourcing ($180/till)</span>
                     </label>
@@ -570,38 +570,38 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
                 )}
 
                 {/* Add-ons */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <label className="flex items-center gap-2.5 p-3 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-slate-700 transition-colors">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label className="flex items-center gap-3 p-3.5 rounded-xl bg-black border border-white/[0.08] cursor-pointer hover:border-white/25 transition-colors">
                     <input
                       type="checkbox"
                       checked={needsEcommerce}
                       onChange={(e) => setNeedsEcommerce(e.target.checked)}
-                      className="w-3.5 h-3.5 rounded text-orange-500 accent-orange-500"
+                      className="w-4 h-4 rounded accent-[#FF932E]"
                     />
                     <div>
-                      <div className="text-xs font-semibold text-slate-200">Local Payment Gateway ($150)</div>
-                      <div className="text-[10px] text-slate-400">EcoCash USD, Paynow & Visa/Mastercard webhook</div>
+                      <div className="text-xs font-semibold text-neutral-100">Local Payment Gateway ($150)</div>
+                      <div className="text-[11px] text-neutral-400">EcoCash USD, Paynow & Visa/Mastercard webhook</div>
                     </div>
                   </label>
 
-                  <label className="flex items-center gap-2.5 p-3 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-slate-700 transition-colors">
+                  <label className="flex items-center gap-3 p-3.5 rounded-xl bg-black border border-white/[0.08] cursor-pointer hover:border-white/25 transition-colors">
                     <input
                       type="checkbox"
                       checked={needsBranding}
                       onChange={(e) => setNeedsBranding(e.target.checked)}
-                      className="w-3.5 h-3.5 rounded text-orange-500 accent-orange-500"
+                      className="w-4 h-4 rounded accent-[#FF932E]"
                     />
                     <div>
-                      <div className="text-xs font-semibold text-slate-200">Branding & Flyer Suite ($140)</div>
-                      <div className="text-[10px] text-slate-400">Vector Logo, business cards & marketing flyers</div>
+                      <div className="text-xs font-semibold text-neutral-100">Branding & Flyer Suite ($140)</div>
+                      <div className="text-[11px] text-neutral-400">Vector Logo, business cards & marketing flyers</div>
                     </div>
                   </label>
                 </div>
 
                 {/* Delivery Timeline */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-slate-300">Deployment Pace / Timeline:</label>
-                  <div className="grid grid-cols-3 gap-2">
+                <div className="space-y-2">
+                  <label className="text-xs font-medium text-neutral-300">Deployment Pace / Timeline:</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     {[
                       { id: 'standard', label: 'Standard Delivery', note: '5-7 Days (Regular)' },
                       { id: 'urgent', label: 'Express Sprint', note: '2-4 Days (+20%)' },
@@ -611,14 +611,14 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
                         key={t.id}
                         type="button"
                         onClick={() => setTimeline(t.id)}
-                        className={`p-2.5 rounded-lg border text-left transition-all ${
+                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                           timeline === t.id
-                            ? 'bg-orange-500/15 border-orange-500 text-white'
-                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                            ? 'bg-[#FF932E]/15 border-[#FF932E] text-white'
+                            : 'bg-black border-white/[0.08] text-neutral-400 hover:border-white/25'
                         }`}
                       >
-                        <div className="text-xs font-semibold text-slate-200">{t.label}</div>
-                        <div className="text-[10px] text-slate-400 mt-0.5">{t.note}</div>
+                        <div className="text-xs font-semibold text-neutral-100">{t.label}</div>
+                        <div className="text-[11px] text-neutral-400 mt-0.5">{t.note}</div>
                       </button>
                     ))}
                   </div>
@@ -627,82 +627,82 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
               </div>
 
               {/* STEP 3: Client Details */}
-              <div className="space-y-3 pt-4 border-t border-slate-800">
-                <div className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                  <span className="font-mono text-orange-400">03.</span>
+              <div className="space-y-3.5 pt-5 border-t border-white/10">
+                <div className="text-xs font-display font-semibold text-white uppercase tracking-[0.16em] flex items-center gap-2">
+                  <span className="text-[#FF932E]">03.</span>
                   <span>Client & Company Details (For Quotation Letterhead)</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="space-y-1">
-                    <label className="font-medium text-slate-300">Client / Representative Name *</label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <div className="space-y-1.5">
+                    <label className="font-medium text-neutral-300">Client / Representative Name *</label>
                     <input
                       type="text"
                       required
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       placeholder="e.g. John Moyo / Tendai Chisango"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white placeholder-slate-600 focus:outline-none focus:border-orange-500"
+                      className="w-full bg-black border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#FF932E]"
                     />
                   </div>
 
-                  <div className="space-y-1">
-                    <label className="font-medium text-slate-300">Business or Institution Name</label>
+                  <div className="space-y-1.5">
+                    <label className="font-medium text-neutral-300">Business or Institution Name</label>
                     <input
                       type="text"
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="e.g. Manica Hardware Supplies"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white placeholder-slate-600 focus:outline-none focus:border-orange-500"
+                      className="w-full bg-black border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#FF932E]"
                     />
                   </div>
 
-                  <div className="space-y-1">
-                    <label className="font-medium text-slate-300">Phone / WhatsApp Number *</label>
+                  <div className="space-y-1.5">
+                    <label className="font-medium text-neutral-300">Phone / WhatsApp Number *</label>
                     <input
                       type="tel"
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="e.g. 0713 475 131"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white placeholder-slate-600 focus:outline-none focus:border-orange-500"
+                      className="w-full bg-black border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#FF932E]"
                     />
                   </div>
 
-                  <div className="space-y-1">
-                    <label className="font-medium text-slate-300">Email Address (Optional)</label>
+                  <div className="space-y-1.5">
+                    <label className="font-medium text-neutral-300">Email Address (Optional)</label>
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="e.g. info@business.co.zw"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white placeholder-slate-600 focus:outline-none focus:border-orange-500"
+                      className="w-full bg-black border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#FF932E]"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-slate-300">Project Specifications / Special Requests</label>
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-neutral-300">Project Specifications / Special Requests</label>
                   <textarea
                     rows={2}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Specific inventory categories, branches in Mutare/Harare, or specific requirements..."
-                    className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-orange-500"
+                    className="w-full bg-black border border-white/15 rounded-xl p-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#FF932E]"
                   />
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                <div className="text-[11px] text-slate-400">
+              <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs text-neutral-400">
                   Ready to produce the official letterhead quotation document?
                 </div>
                 
                 <button
                   type="button"
                   onClick={() => handleGenerateDocument()}
-                  className="px-5 py-2.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs transition-all shadow-md inline-flex items-center gap-2 active:translate-y-px"
+                  className="px-6 py-3 rounded-full bg-brand-gradient text-white font-semibold text-xs sm:text-sm transition-all inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Eye className="w-4 h-4" />
                   <span>Preview & Generate Official Document</span>
@@ -712,37 +712,37 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
             </div>
 
             {/* Right 4 Cols: Live Dynamic Cost Card */}
-            <div className="lg:col-span-4 sticky top-24 space-y-4">
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl space-y-4">
+            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+              <div className="bg-[#111111] border border-white/10 rounded-2xl p-6 space-y-5">
                 
-                <div className="border-b border-slate-800 pb-3 flex items-center justify-between">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-orange-400">
+                <div className="border-b border-white/10 pb-3.5 flex items-center justify-between">
+                  <div className="text-xs font-display font-medium uppercase tracking-[0.18em] text-[#FF932E]">
                     Live Quotation
                   </div>
-                  <span className="text-[10px] text-slate-400 font-mono">USD ($)</span>
+                  <span className="text-xs text-neutral-400">USD ($)</span>
                 </div>
 
-                <div className="bg-slate-950 p-4 rounded-lg border border-slate-800 text-center space-y-1">
-                  <div className="text-xs text-slate-400 font-medium">Calculated Project Investment</div>
-                  <div className="text-3xl font-extrabold text-white font-mono">
+                <div className="bg-black p-5 rounded-xl border border-white/[0.08] text-center space-y-1">
+                  <div className="text-xs text-neutral-400 font-medium">Calculated Project Investment</div>
+                  <div className="text-4xl font-display font-semibold text-white">
                     ${estimatedTotal}
-                    <span className="text-xs text-slate-400 font-normal">.00</span>
+                    <span className="text-sm text-neutral-500 font-normal">.00</span>
                   </div>
-                  <div className="text-[11px] text-emerald-400 font-medium pt-1">
+                  <div className="text-xs text-[#FF932E] font-medium pt-1">
                     Transparent pricing • Full handover
                   </div>
                 </div>
 
                 {/* Included Services summary */}
-                <div className="space-y-1.5 text-xs">
-                  <div className="font-semibold text-slate-300">Selected Disciplines ({selectedServices.length}):</div>
-                  <ul className="space-y-1 text-slate-400">
+                <div className="space-y-2 text-xs">
+                  <div className="font-semibold text-neutral-200">Selected Disciplines ({selectedServices.length}):</div>
+                  <ul className="space-y-1.5 text-neutral-400">
                     {selectedServices.map(id => {
                       const s = SERVICES.find(item => item.id === id);
                       return (
-                        <li key={id} className="flex items-center justify-between text-[11px] py-0.5">
-                          <span className="text-slate-300 truncate max-w-[200px]">{s?.title || id}</span>
-                          <span className="font-mono text-orange-400 font-semibold shrink-0">Included</span>
+                        <li key={id} className="flex items-center justify-between text-xs py-0.5">
+                          <span className="text-neutral-300 truncate max-w-[200px]">{s?.title || id}</span>
+                          <span className="text-[#FF932E] font-medium shrink-0">Included</span>
                         </li>
                       );
                     })}
@@ -750,10 +750,10 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
                 </div>
 
                 {/* Direct CTA */}
-                <div className="space-y-2 pt-2 border-t border-slate-800">
+                <div className="space-y-2.5 pt-3 border-t border-white/10">
                   <button
                     onClick={() => handleGenerateDocument()}
-                    className="w-full py-2.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs transition-all shadow-sm flex items-center justify-center gap-2 active:translate-y-px"
+                    className="w-full py-3 rounded-full bg-brand-gradient text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <FileText className="w-4 h-4" />
                     <span>View Formal Quotation Sheet</span>
@@ -761,7 +761,7 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
 
                   <button
                     onClick={sendToWhatsApp}
-                    className="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm active:translate-y-px"
+                    className="w-full py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                     title="Share proposal request via WhatsApp to Lead Developer MrJuice"
                   >
                     <MessageCircle className="w-4 h-4" />
@@ -771,29 +771,29 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
                   <button
                     onClick={handleDownloadPdf}
                     disabled={isGeneratingPdf}
-                    className="w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-60 text-slate-200 font-semibold text-xs transition-all flex items-center justify-center gap-1.5 active:translate-y-px border border-slate-700"
+                    className="w-full py-2.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] disabled:opacity-60 text-neutral-100 font-medium text-xs transition-all flex items-center justify-center gap-1.5 border border-white/10 cursor-pointer"
                   >
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-3.5 h-3.5 text-[#FF932E]" />
                     <span>{isGeneratingPdf ? 'Generating PDF...' : 'Download Official PDF'}</span>
                   </button>
                 </div>
 
                 {/* Local Mutare Assurance */}
-                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-400 space-y-1">
-                  <div className="font-semibold text-slate-200 flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-orange-400" />
+                <div className="p-4 rounded-xl bg-black border border-white/[0.08] text-xs text-neutral-400 space-y-1.5">
+                  <div className="font-semibold text-neutral-200 flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-[#FF932E]" />
                     <span>Zimbabwe Business Guarantee</span>
                   </div>
                   <p className="leading-relaxed">
-                    Physical shop walk-in support at Badhella Arcade Mall, Mutare. 30-day bug warranty on all deployments.
+                    Physical shop walk-in support at Badhella Arcade Mall, Mutare. 3-Month Comprehensive Warranty on all deployments.
                   </p>
                 </div>
 
-                <div className="text-center text-xs text-slate-400 pt-1">
+                <div className="text-center text-xs text-neutral-400 pt-1">
                   <span>Direct WhatsApp & Hotline: </span>
                   <a
                     href={`tel:${COMPANY_INFO.phones[0].number.replace(/\s+/g, '')}`}
-                    className="font-mono font-bold text-orange-400 hover:underline"
+                    className="font-semibold text-[#FF932E] hover:underline"
                   >
                     0713 475 131
                   </a>
@@ -810,14 +810,14 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
           <div className="space-y-6">
             
             {/* Top Toolbar */}
-            <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+            <div className="bg-[#111111] border border-white/10 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <AnimatedCheck size={36} />
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-white">
+                  <h3 className="text-base font-display font-semibold text-white">
                     Official Quotation Document Ready
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-neutral-400">
                     Reference #{quoteId} • Formatted for A4 export and commercial dispatch
                   </p>
                 </div>
@@ -826,7 +826,7 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => setActiveView('builder')}
-                  className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors border border-slate-700"
+                  className="px-4 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-neutral-200 text-xs font-medium flex items-center gap-1.5 transition-colors border border-white/10 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Adjust Scope</span>
@@ -834,24 +834,24 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
 
                 <button
                   onClick={copyToClipboard}
-                  className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors border border-slate-700"
+                  className="px-4 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-neutral-200 text-xs font-medium flex items-center gap-1.5 transition-colors border border-white/10 cursor-pointer"
                   title="Copy client proposal request text to clipboard"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-[#25D366]" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied Proposal' : 'Copy Request'}</span>
                 </button>
 
                 <button
                   onClick={handlePrint}
-                  className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors border border-slate-700"
+                  className="px-4 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-neutral-200 text-xs font-medium flex items-center gap-1.5 transition-colors border border-white/10 cursor-pointer"
                 >
-                  <Printer className="w-3.5 h-3.5 text-slate-400" />
+                  <Printer className="w-3.5 h-3.5 text-neutral-400" />
                   <span>Print</span>
                 </button>
 
                 <button
                   onClick={sendToWhatsApp}
-                  className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm active:translate-y-px"
+                  className="px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-black text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                   title="Share quotation request proposal directly with Lead Developer MrJuice"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -861,7 +861,7 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
                 <button
                   onClick={handleDownloadPdf}
                   disabled={isGeneratingPdf}
-                  className="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 disabled:opacity-60 text-white text-xs font-bold flex items-center gap-2 transition-all shadow-md active:translate-y-px"
+                  className="px-5 py-2 rounded-full bg-brand-gradient disabled:opacity-60 text-white text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>{isGeneratingPdf ? 'Generating PDF...' : pdfSuccess ? 'PDF Downloaded!' : 'Download Official PDF'}</span>
@@ -891,10 +891,10 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
               />
             </div>
 
-            {/* Bottom floating export bar for convenience */}
-            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+            {/* Bottom export bar */}
+            <div className="p-5 rounded-2xl bg-[#111111] border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-300">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#FF932E] shrink-0" />
                 <span>
                   Valid for 14 calendar days from issuance. Direct walk-in consultation at Shop 3, Badhella Arcade Mall, Mutare.
                 </span>
@@ -902,7 +902,7 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
               <div className="flex items-center gap-2">
                 <button
                   onClick={sendToWhatsApp}
-                  className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-all inline-flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-semibold text-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>Share on WhatsApp</span>
@@ -910,9 +910,9 @@ Please confirm your engineering availability, payment terms (EcoCash / Cash USD)
                 <button
                   onClick={handleDownloadPdf}
                   disabled={isGeneratingPdf}
-                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs transition-all inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white font-semibold text-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-3.5 h-3.5 text-[#FF932E]" />
                   <span>Download PDF Document</span>
                 </button>
               </div>

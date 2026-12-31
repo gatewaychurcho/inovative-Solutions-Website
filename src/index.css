@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: 'Jost', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --color-brand: #FF8A2B;
+  --color-brand-dark: #D4521E;
+  --color-surface-0: #000000;
+  --color-surface-1: #111111;
+  --color-surface-2: #181818;
+  --color-surface-3: #222222;
+}
+
 @font-face {
   font-family: 'Bastliga One';
   src: local('Bastliga One'), local('BastligaOne'), local('Bastlga one'), local('BastlgaOne');
@@ -12,6 +23,88 @@
   font-display: swap;
 }
 
+html,
+body,
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: #000000;
+  color: #f5f5f5;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
 .font-bastliga {
-  font-family: 'Bastliga One', 'Bastlga one', 'Alex Brush', 'Great Vibes', 'Dancing Script', 'Caveat', cursive;
+  font-family: 'Bastliga One', 'Bastlga one', 'Alex Brush', cursive;
+}
+
+/* Signature warm orange gradient (inspired by editorial dark agencies) */
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #FF932E 0%, #D4521E 100%);
+}
+
+.bg-brand-gradient:hover {
+  background: linear-gradient(135deg, #FFA24A 0%, #E05C26 100%);
+}
+
+.text-brand-gradient {
+  background: linear-gradient(135deg, #FF9B3D 0%, #E25A22 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle diagonal section divider */
+.clip-diagonal-top {
+  clip-path: polygon(0 40px, 50% 0, 100% 40px, 100% 100%, 0 100%);
+}
+
+@media (max-width: 640px) {
+  .clip-diagonal-top {
+    clip-path: polygon(0 20px, 50% 0, 100% 20px, 100% 100%, 0 100%);
+  }
+}
+
+/* Smooth infinite marquee for client showcase strip */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Refined dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF8A2B;
 }

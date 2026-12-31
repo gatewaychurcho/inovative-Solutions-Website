@@ -19,67 +19,59 @@ export const PageHeaderBanner: React.FC<PageHeaderBannerProps> = ({
   onNavigate
 }) => {
   return (
-    <div className="relative w-full overflow-hidden bg-slate-950 border-b border-slate-800/80 min-h-[220px] sm:min-h-[260px] flex items-center">
-      {/* Background Video Layer - Official Zimbabwe Office Designers Video */}
+    <div className="relative w-full overflow-hidden bg-black border-b border-white/10 min-h-[260px] sm:min-h-[300px] flex items-center">
+      {/* Background Video Layer */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
         <video
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
-          className="w-full h-full object-cover opacity-55 filter brightness-95 contrast-110"
+          preload="metadata"
+          className="w-full h-full object-cover opacity-35 filter brightness-90 contrast-110"
         >
-          <source 
-            src="/videos/web-designers-working-in-zimbabwe-office.mp4" 
-            type="video/mp4" 
+          <source
+            src="/videos/web-designers-working-in-zimbabwe-office.mp4"
+            type="video/mp4"
           />
         </video>
-
-        {/* Cinematic Gradient Overlays for High Contrast Text Readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/90" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-transparent to-slate-950/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/70" />
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 w-full">
-        <div className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-3">
-          
-          {/* Breadcrumbs with subtle dot separator */}
-          <div className="flex items-center gap-2 text-xs font-medium tracking-wider text-slate-400">
-            <button 
+      <div className="relative z-10 w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-16">
+        <div className="flex flex-col items-start text-left space-y-4 max-w-3xl">
+          {/* Breadcrumbs */}
+          <div className="flex items-center gap-2.5 text-xs tracking-[0.18em] uppercase font-display">
+            <button
               onClick={() => onNavigate('home')}
-              className="hover:text-orange-400 transition-colors text-slate-400 uppercase text-[11px] font-mono"
+              className="hover:text-[#FF932E] transition-colors text-neutral-400 cursor-pointer"
             >
               Home
             </button>
-            <span className="text-slate-600 font-mono">/</span>
-            <span className="text-orange-400 capitalize text-[11px] font-mono">{currentPage}</span>
+            <span className="text-neutral-600">/</span>
+            <span className="text-[#FF932E]">{currentPage}</span>
             {badge && (
               <>
-                <span className="text-slate-700 hidden sm:inline font-mono">/</span>
-                <span className="hidden sm:inline-block font-mono text-slate-400 text-[11px]">
-                  [ {badge} ]
-                </span>
+                <span className="text-neutral-700 hidden sm:inline">•</span>
+                <span className="hidden sm:inline text-neutral-400">{badge}</span>
               </>
             )}
           </div>
 
           {/* Heading */}
-          <h1 className="text-2xl sm:text-4xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-display font-semibold text-white tracking-tight leading-[1.12]">
             {title}{' '}
             {highlightedWord && (
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500">
-                {highlightedWord}
-              </span>
+              <span className="text-brand-gradient">{highlightedWord}</span>
             )}
           </h1>
 
           {/* Subtitle */}
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl font-normal leading-relaxed">
+          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
             {subtitle}
           </p>
-
         </div>
       </div>
     </div>

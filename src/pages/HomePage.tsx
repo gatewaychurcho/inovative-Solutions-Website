@@ -1,32 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { PageType, ServiceItem } from '../types';
-import { 
-  COMPANY_INFO, 
-  PILLARS, 
-  SERVICES, 
-  WEB_PACKAGES, 
-  PROCESS_STEPS,
-  PORTFOLIO_ITEMS,
+import { PageType } from '../types';
+import {
+  SERVICES,
+  WEB_PACKAGES,
+  REAL_CLIENTS,
+  TESTIMONIALS,
   formatWhatsAppUrl
 } from '../data/companyData';
-import { Testimonials } from '../components/Testimonials';
-import { CompanyStats } from '../components/CompanyStats';
-import { 
-  ArrowRight, 
-  Phone, 
-  Mail, 
-  MapPin, 
-  CheckCircle2, 
-  Star, 
-  TrendingUp, 
-  ShieldCheck, 
-  Rocket, 
-  Users, 
-  Sparkles, 
+import {
+  ArrowRight,
+  MapPin,
+  Users,
+  Sparkles,
   Zap,
-  Play,
-  ExternalLink,
-  ChevronRight,
   Target,
   Store,
   CodeXml,
@@ -35,16 +21,12 @@ import {
   Briefcase,
   LineChart,
   Cpu,
-  FileText,
   Clock,
-  Layers,
   MessageCircle,
-  Building2,
-  GraduationCap,
-  Wrench,
-  Stethoscope,
   Megaphone,
-  Share2
+  Share2,
+  CheckCircle2,
+  Star
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -52,9 +34,6 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
-
-  // Exact Typing Animation from Screenshot 1 & 2
   const words = ['Software', 'eCommerce', 'Websites', 'Brands', 'Mobile Apps', 'POS Systems'];
   const [wordIndex, setWordIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
@@ -62,13 +41,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   useEffect(() => {
     const currentFullWord = words[wordIndex];
-    let timer: NodeJS.Timeout;
+    let timer: ReturnType<typeof setTimeout>;
 
     if (!isDeleting) {
       if (displayedText.length < currentFullWord.length) {
         timer = setTimeout(() => {
           setDisplayedText(currentFullWord.slice(0, displayedText.length + 1));
-        }, 120);
+        }, 115);
       } else {
         timer = setTimeout(() => {
           setIsDeleting(true);
@@ -78,7 +57,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       if (displayedText.length > 0) {
         timer = setTimeout(() => {
           setDisplayedText(currentFullWord.slice(0, displayedText.length - 1));
-        }, 60);
+        }, 55);
       } else {
         setIsDeleting(false);
         setWordIndex((prev) => (prev + 1) % words.length);
@@ -88,8 +67,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     return () => clearTimeout(timer);
   }, [displayedText, isDeleting, wordIndex]);
 
-  // Helper icon lookup
-  const getServiceIcon = (iconName: string, className = "w-4 h-4 text-orange-400") => {
+  const getServiceIcon = (iconName: string, className = 'w-5 h-5 text-[#FF932E]') => {
     switch (iconName) {
       case 'Target': return <Target className={className} />;
       case 'Store': return <Store className={className} />;
@@ -105,472 +83,441 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     }
   };
 
-  const getPillarIcon = (icon: string) => {
-    switch (icon) {
-      case 'Rocket': return <Rocket className="w-5 h-5 text-orange-400" />;
-      case 'TrendingUp': return <TrendingUp className="w-5 h-5 text-orange-400" />;
-      case 'Users': return <Users className="w-5 h-5 text-orange-400" />;
-      case 'ShieldCheck': return <ShieldCheck className="w-5 h-5 text-orange-400" />;
-      default: return <Sparkles className="w-5 h-5 text-orange-400" />;
-    }
-  };
-
   const openWhatsApp = (customMessage: string) => {
     window.open(formatWhatsAppUrl(customMessage), '_blank');
   };
 
+  // Curated homepage previews — full catalogs live on /services, /clients, /packages, /about, /contact
+  const featuredServices = SERVICES.slice(0, 6);
+  const featuredReviews = TESTIMONIALS.slice(0, 3);
+
+  const standards = [
+    {
+      icon: <Zap className="w-5 h-5 text-[#FF932E]" />,
+      title: 'Sub-Second Speed',
+      desc: 'Ultra-fast load times optimized for Zimbabwean mobile data (Econet & NetOne) with 99.9% uptime.'
+    },
+    {
+      icon: <CheckCircle2 className="w-5 h-5 text-[#FF932E]" />,
+      title: 'Offline Resilience',
+      desc: 'POS and administrative systems continue operating flawlessly during power or internet interruptions.'
+    },
+    {
+      icon: <Users className="w-5 h-5 text-[#FF932E]" />,
+      title: 'Walk-In Mutare Support',
+      desc: 'No remote run-around. Receive direct in-person technical support, staff training, and system handovers.'
+    },
+    {
+      icon: <Clock className="w-5 h-5 text-[#FF932E]" />,
+      title: '3–5 Day Delivery',
+      desc: 'Rapid turnaround with daily WhatsApp project updates and zero unexpected hidden costs.'
+    }
+  ];
+
+  const keyStats = [
+    { value: '68+', label: 'Projects Completed' },
+    { value: '52+', label: 'Clients Served' },
+    { value: '4,850+', label: 'Customer Hours Saved / Yr' },
+    { value: '99.8%', label: 'System Reliability' }
+  ];
+
   return (
-    <div className="w-full space-y-16 pb-16">
-      
-      {/* =========================================================================
-          HERO SECTION - IDENTICAL TWIN TO SCREENSHOT 1 & 2
-         ========================================================================= */}
-      <section className="relative overflow-hidden min-h-[600px] sm:min-h-[680px] lg:min-h-[720px] flex flex-col justify-between items-center bg-black border-b border-white/10 pt-12 pb-6 px-4">
-        
-        {/* Background Video Layer - Tuned to optimal clarity and contrast */}
+    <div className="w-full bg-black text-neutral-100">
+      {/* =====================================================================
+          HERO SECTION — FULL-BLEED CINEMATIC AGENCY HERO
+         ===================================================================== */}
+      <section className="relative overflow-hidden min-h-[660px] lg:min-h-[780px] flex flex-col justify-between items-center bg-black pt-16 pb-10 px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
           <video
             autoPlay
             muted
             loop
             playsInline
-            preload="auto"
-            className="w-full h-full object-cover opacity-50 filter brightness-95 contrast-110"
+            preload="metadata"
+            className="w-full h-full object-cover opacity-40 filter brightness-90 contrast-110"
           >
-            <source 
-              src="/videos/web-designers-working-in-zimbabwe-office.mp4" 
-              type="video/mp4" 
+            <source
+              src="/videos/web-designers-working-in-zimbabwe-office.mp4"
+              type="video/mp4"
             />
           </video>
-          {/* Authentic Dark Film Overlays matching real site */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/80" />
-          <div className="absolute inset-0 bg-black/25" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-black" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,rgba(0,0,0,0.85)_100%)]" />
         </div>
 
-        {/* Top spacer */}
-        <div className="z-10 w-full"></div>
+        <div className="z-10 w-full" />
 
-        {/* Center Hero Content matching Screenshot 1 & 2 */}
-        <div className="max-w-4xl mx-auto text-center space-y-5 relative z-10 w-full my-auto">
-          
-          {/* Top Gold/Orange Subtitle */}
-          <div className="text-[11px] sm:text-xs font-bold tracking-[0.25em] text-[#f59e0b] uppercase">
-            WE BRING OUR SPECIAL MULTI-DISCIPLINARY APPROACH TO EVERY PROJECT
-          </div>
+        <div className="max-w-5xl mx-auto text-center space-y-6 relative z-10 w-full my-auto py-8">
+          <p className="text-[11px] sm:text-xs font-display font-medium tracking-[0.28em] text-[#FF932E] uppercase">
+            We Bring Our Special Multi-Disciplinary Approach to Every Project
+          </p>
 
-          {/* Dynamic Typing Main Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-4xl sm:text-6xl lg:text-[76px] font-display font-semibold text-white tracking-tight leading-[1.08]">
             We Build Better{' '}
-            <span className="text-[#ea580c] relative inline-block">
+            <span className="text-brand-gradient relative inline-block">
               {displayedText}
-              <span className="inline-block w-[3px] h-9 sm:h-12 md:h-14 bg-[#ea580c] ml-1 animate-pulse align-middle" />
+              <span className="inline-block w-[3px] h-9 sm:h-14 lg:h-16 bg-[#FF932E] ml-1 animate-pulse align-middle" />
             </span>
           </h1>
 
-          {/* WhatsApp Hotline Button */}
-          <div className="pt-2 flex justify-center">
+          <div className="pt-3 flex flex-wrap items-center justify-center gap-3.5">
             <button
-              onClick={() => openWhatsApp("Hello Innovative Solutions! I am contacting you directly from your website.")}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-500/25 transition-all active:translate-y-px"
+              onClick={() =>
+                openWhatsApp('Hello Innovative Solutions! I am contacting you directly from your website.')
+              }
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gradient text-white text-xs sm:text-sm font-semibold tracking-wide shadow-xl shadow-black/50 transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 fill-white" />
+              <MessageCircle className="w-4 h-4" />
               <span>0713 475 131 (WhatsApp & Calls)</span>
+            </button>
+
+            <button
+              onClick={() => onNavigate('portfolio')}
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white text-xs sm:text-sm font-medium tracking-wide transition-colors cursor-pointer"
+            >
+              <span>Explore Our Work</span>
+              <ArrowRight className="w-4 h-4 text-[#FF932E]" />
             </button>
           </div>
 
-          {/* Orange Accent Line */}
-          <div className="pt-2 flex justify-center">
-            <div className="w-[2px] h-12 bg-gradient-to-b from-[#ea580c] via-orange-500/40 to-transparent" />
+          <div className="pt-4 flex justify-center">
+            <div className="w-px h-14 bg-gradient-to-b from-[#FF932E] via-[#FF932E]/40 to-transparent" />
           </div>
 
-        </div>
-
-        {/* Bottom Tagline matching Screenshot 1 & 2 */}
-        <div className="relative z-10 w-full text-center pb-2">
-          <p className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#f59e0b] uppercase">
-            WE’RE A DIGITAL AGENCY. BUT WE’RE ALSO A HUMAN AGENCY. 😃
+          <p className="text-[11px] sm:text-xs font-display font-medium tracking-[0.26em] text-neutral-300 uppercase">
+            We’re a Digital Agency. But We’re Also a Human Agency.
           </p>
         </div>
 
-      </section>
-
-      {/* =========================================================================
-          SECTION 1.5: PERFORMANCE STANDARDS & TECHNICAL GUARANTEE
-         ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 relative z-20">
-        <div className="bg-slate-900/95 backdrop-blur-md border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4 mb-4">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span className="text-xs font-bold text-white uppercase tracking-wider">
-                Engineering Standards & Client Guarantee
-              </span>
-            </div>
-            <div className="text-[11px] text-slate-400 flex items-center gap-2">
-              <span className="text-orange-400 font-semibold">Mutare Tech Hub:</span>
-              <span>Shop 3, Badhella Arcade Mall</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {/* Standard 1: Speed */}
-            <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-orange-500/40 transition-colors">
-              <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-2.5 text-orange-400">
-                <Zap className="w-4 h-4" />
-              </div>
-              <h4 className="text-xs font-bold text-white mb-1">Sub-Second Speed</h4>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                Ultra-fast load times optimized for Zimbabwean mobile data (Econet & NetOne) with 99.9% uptime.
-              </p>
-            </div>
-
-            {/* Standard 2: Offline Resilience */}
-            <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-orange-500/40 transition-colors">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-2.5 text-emerald-400">
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
-              <h4 className="text-xs font-bold text-white mb-1">Offline Resilience</h4>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                POS and administrative systems continue operating flawlessly during power or internet interruptions.
-              </p>
-            </div>
-
-            {/* Standard 3: Local Face-to-Face Support */}
-            <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-orange-500/40 transition-colors">
-              <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-2.5 text-blue-400">
-                <Users className="w-4 h-4" />
-              </div>
-              <h4 className="text-xs font-bold text-white mb-1">Walk-In Mutare Support</h4>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                No remote run-around. Receive direct in-person technical support, staff training, and system handovers.
-              </p>
-            </div>
-
-            {/* Standard 4: Rapid 3-5 Day Delivery */}
-            <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-orange-500/40 transition-colors">
-              <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-2.5 text-orange-400">
-                <Clock className="w-4 h-4" />
-              </div>
-              <h4 className="text-xs font-bold text-white mb-1">3–5 Day Delivery</h4>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                Rapid turnaround with daily WhatsApp project updates and zero unexpected hidden costs.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 2: CORE DISCIPLINES & SERVICES (FROM FLYER)
-         ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center space-y-2 mb-8">
-          <div className="text-[11px] font-mono tracking-widest text-orange-400 uppercase font-semibold">
-            [ 10 CORE SPECIALIST DISCIPLINES ]
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Comprehensive Digital & IT Solutions
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
-            From Badhella Arcade Mall in Mutare, we engineer end-to-end technology for Zimbabwean businesses.
-          </p>
-        </div>
-
-        {/* Grid of the 10 Services */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-          {SERVICES.map((service) => (
-            <div
-              key={service.id}
-              className="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-orange-500/50 transition-all duration-200 group flex flex-col justify-between"
+        {/* Client Showcase Ticker */}
+        <div className="relative z-10 w-full max-w-[1680px] mx-auto pt-8 border-t border-white/10">
+          <div className="flex items-center justify-between mb-4 px-1">
+            <span className="text-[11px] font-display uppercase tracking-[0.22em] text-neutral-400">
+              Trusted by Real Organizations Across Mutare & Zimbabwe
+            </span>
+            <button
+              onClick={() => onNavigate('portfolio')}
+              className="text-xs font-medium text-[#FF932E] hover:text-[#FFA24A] inline-flex items-center gap-1 transition-colors cursor-pointer"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                    {getServiceIcon(service.iconName || '', "w-4 h-4 text-orange-400")}
+              <span>View All {REAL_CLIENTS.length} Clients</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="overflow-hidden relative [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="animate-marquee gap-4 py-1">
+              {[...REAL_CLIENTS, ...REAL_CLIENTS].map((client, idx) => (
+                <button
+                  key={`${client.id}-${idx}`}
+                  onClick={() => onNavigate('portfolio')}
+                  className="shrink-0 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#111111]/90 border border-white/10 hover:border-[#FF932E]/50 transition-colors cursor-pointer group"
+                >
+                  {client.image && (
+                    <img
+                      src={client.image}
+                      alt={client.name}
+                      className="w-9 h-9 rounded-lg object-cover border border-white/10 shrink-0"
+                    />
+                  )}
+                  <div className="text-left">
+                    <div className="text-xs font-semibold text-white group-hover:text-[#FF932E] transition-colors whitespace-nowrap">
+                      {client.name}
+                    </div>
+                    <div className="text-[11px] text-neutral-400 whitespace-nowrap">
+                      {client.categoryLabel}
+                    </div>
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-orange-500/80 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
-                    {service.number}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="text-sm font-bold text-white group-hover:text-orange-400 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-1 line-clamp-3 leading-relaxed">
-                    {service.shortDesc}
-                  </p>
-                </div>
-              </div>
-
-              {/* Action Buttons: Details + Direct WhatsApp Inquiry */}
-              <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2 mt-4">
-                <button
-                  onClick={() => onNavigate('services', service.id)}
-                  className="text-xs font-semibold text-orange-400 hover:text-orange-300 flex items-center gap-1 transition-colors"
-                >
-                  <span>Learn More</span>
-                  <ArrowRight className="w-3 h-3" />
                 </button>
-
-                <button
-                  onClick={() => openWhatsApp(`Hello! I'm interested in learning more about your ${service.title} service.`)}
-                  className="p-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 transition-colors"
-                  title="Inquire via WhatsApp"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 2.3: COMPANY STATS & MEASURABLE IMPACT (RECHARTS)
-         ========================================================================= */}
-      <CompanyStats onNavigate={onNavigate} />
-
-      {/* =========================================================================
-          SECTION 2.5: VERIFIED CLIENT REVIEWS & TESTIMONIALS
-         ========================================================================= */}
-      <Testimonials onNavigate={onNavigate} />
-
-      {/* =========================================================================
-          SECTION 3: PACKAGES & TRANSPARENT PRICING
-         ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center space-y-2 mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-semibold">
-            <span>Zimbabwe Web Packages</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Transparent, High-ROI Investment
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto">
-            Choose a tested web package designed for conversion, speed, and local mobile accessibility.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {WEB_PACKAGES.map((pkg) => (
-            <div 
-              key={pkg.id}
-              className={`bg-slate-900 rounded-xl p-5 border flex flex-col justify-between relative transition-all duration-200 ${
-                pkg.popular 
-                  ? 'border-orange-500 shadow-lg shadow-orange-500/10' 
-                  : 'border-slate-800 hover:border-slate-700'
-              }`}
-            >
-              {pkg.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-orange-500 text-white font-bold text-[10px] uppercase tracking-wider shadow">
-                  Most Popular in Mutare
-                </div>
-              )}
-
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-base font-bold text-white">{pkg.name}</h3>
-                  <p className="text-xs text-slate-400 mt-0.5">{pkg.bestFor}</p>
-                </div>
-
-                <div className="flex items-baseline gap-1">
-                  <span className="text-2xl font-extrabold text-white">{pkg.price}</span>
-                  <span className="text-[11px] text-slate-400">/ once-off</span>
-                </div>
-
-                <ul className="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-3">
-                  {pkg.features.map((feat, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-orange-400 shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Order via WhatsApp */}
-              <div className="pt-5 mt-4 border-t border-slate-800">
-                <button
-                  onClick={() => openWhatsApp(`Hello Innovative Solutions! I would like to order the ${pkg.name} package (${pkg.price}).`)}
-                  className={`w-full py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
-                    pkg.popular
-                      ? 'bg-[#ea580c] hover:bg-[#c2410c] text-white shadow-md shadow-orange-500/20'
-                      : 'bg-slate-800 hover:bg-slate-700 text-white'
-                  }`}
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>Choose Plan on WhatsApp</span>
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 4: RAPID ENGINEERING WORKFLOW & FAST PROPOSAL
-         ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800/80 pb-5">
-            <div>
-              <span className="text-xs font-bold text-orange-400 uppercase tracking-wider">How We Deliver Results</span>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">Our Rapid 4-Step Engineering Workflow</h2>
-              <p className="text-xs text-slate-400 mt-1 max-w-xl">
-                From initial idea to live production deployment with hands-on Mutare staff training and lifetime assistance.
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => onNavigate('quote')}
-                className="px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition-all shadow-md shadow-orange-500/20 flex items-center gap-1.5"
-              >
-                <span>Hire Us Today</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* 4 Step Process Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 relative group hover:border-orange-500/40 transition-colors">
-              <span className="text-2xl font-black text-slate-800 group-hover:text-orange-500/30 transition-colors font-mono">01</span>
-              <h3 className="text-xs font-bold text-white mt-1">Consultation & Strategy</h3>
-              <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-                Meet us at Badhella Arcade Mall or connect on WhatsApp. We define your goals, specs, and timeline with transparent pricing.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 relative group hover:border-orange-500/40 transition-colors">
-              <span className="text-2xl font-black text-slate-800 group-hover:text-orange-500/30 transition-colors font-mono">02</span>
-              <h3 className="text-xs font-bold text-white mt-1">UI/UX & Architecture</h3>
-              <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-                We craft modern responsive interfaces, multi-currency pricing models (USD/ZiG), and offline database schemas.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 relative group hover:border-orange-500/40 transition-colors">
-              <span className="text-2xl font-black text-slate-800 group-hover:text-orange-500/30 transition-colors font-mono">03</span>
-              <h3 className="text-xs font-bold text-white mt-1">Testing & Deployment</h3>
-              <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-                Live domain setup, SSL security certificates, POS hardware calibration (thermal printers & scanners), and WhatsApp links.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 relative group hover:border-orange-500/40 transition-colors">
-              <span className="text-2xl font-black text-slate-800 group-hover:text-orange-500/30 transition-colors font-mono">04</span>
-              <h3 className="text-xs font-bold text-white mt-1">Staff Training & Support</h3>
-              <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-                In-person walkthroughs for your team, user manuals, and direct hotline access whenever you need updates or help.
-              </p>
-            </div>
-          </div>
-
-          {/* Interactive Fast Inquiry Banner */}
-          <div className="mt-4 p-4 rounded-xl bg-gradient-to-r from-orange-950/30 via-slate-950 to-slate-950 border border-orange-500/25 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center shrink-0 text-orange-400">
-                <MessageCircle className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-xs sm:text-sm font-bold text-white">Have a Project or Tenders in Mind?</h4>
-                <p className="text-[11px] text-slate-400">
-                  Talk directly to our lead developer & technical consultants in Mutare. Fast quotes provided within 2 hours.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={() => openWhatsApp("Hello Innovative Solutions! I have a project inquiry and would like to request a quick quote.")}
-                className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors active:translate-y-px"
-              >
-                <MessageCircle className="w-3.5 h-3.5 fill-white" />
-                <span>WhatsApp 0713 475 131</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 5: MUTARE OFFICE LOCATION & DIRECTORY (FROM FLYER)
-         ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          <div className="lg:col-span-6 space-y-4">
-            <div className="text-[11px] font-mono tracking-widest text-orange-400 uppercase font-semibold flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>[ MUTARE HEADQUARTERS & PHYSICAL STUDIO ]</span>
-            </div>
-
-            <h2 className="text-2xl font-bold text-white">
-              Visit Us at Badhella Arcade Mall, Mutare
-            </h2>
-
-            <p className="text-xs text-slate-300 leading-relaxed">
-              We welcome walk-in consultations, POS hardware demonstrations, and direct technical briefings at our physical office in Mutare.
-            </p>
-
-            <div className="space-y-2 text-xs text-slate-300">
-              <div className="flex items-center gap-2">
-                <Store className="w-4 h-4 text-orange-500 shrink-0" />
-                <span><strong>Shop 3, Badhella Arcade Mall</strong> (Beside Easy Go Driving School), Mutare</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-orange-500 shrink-0" />
-                <span>Monday – Friday: 8:00 AM – 5:00 PM | Saturday: 8:00 AM – 1:00 PM</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-orange-500 shrink-0" />
-                <span>Direct Hotlines: <strong className="text-white">0713 475 131</strong> / <strong className="text-white">0771 445 642</strong></span>
-              </div>
-            </div>
-
-            <div className="pt-2 flex flex-wrap gap-2.5">
-              <button
-                onClick={() => onNavigate('contact')}
-                className="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
-              >
-                <span>Full Contact & Directions</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-
-              <button
-                onClick={() => openWhatsApp("Hello Innovative Solutions! I would like to schedule an in-person meeting at your Shop 3 office.")}
-                className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>Book Meeting on WhatsApp</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-3">
-            <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-orange-500" />
-              <span>Why Choose Innovative Solutions?</span>
-            </h4>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              {PILLARS.map((pillar, idx) => (
-                <div key={idx} className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
-                  <div className="font-bold text-orange-400 flex items-center gap-1.5">
-                    {getPillarIcon(pillar.icon)}
-                    <span>{pillar.title}</span>
-                  </div>
-                  <p className="text-[11px] text-slate-400 leading-snug">
-                    {pillar.description}
-                  </p>
-                </div>
               ))}
             </div>
           </div>
-
         </div>
       </section>
 
+      {/* =====================================================================
+          SECTION 1: ENGINEERING STANDARDS & ABOUT TEASER (CHARCOAL BAND)
+         ===================================================================== */}
+      <section className="relative bg-[#111111] clip-diagonal-top pt-24 pb-20 border-b border-white/[0.06]">
+        <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <p className="text-xs font-display font-medium tracking-[0.24em] text-[#FF932E] uppercase">
+                Full-Service Digital & IT Studio
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-display font-semibold text-white tracking-tight">
+                Engineering Standards & Client Guarantee
+              </h2>
+            </div>
+            <button
+              onClick={() => onNavigate('about')}
+              className="self-start md:self-auto px-6 py-3 rounded-full bg-white/[0.07] hover:bg-white/[0.13] border border-white/10 text-xs sm:text-sm font-medium text-white inline-flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <span>More About Us</span>
+              <ArrowRight className="w-4 h-4 text-[#FF932E]" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {standards.map((item, idx) => (
+              <div
+                key={idx}
+                className="p-7 rounded-2xl bg-[#181818] border border-white/[0.08] hover:border-[#FF932E]/40 transition-colors space-y-4"
+              >
+                <div className="w-11 h-11 rounded-full bg-black border border-[#FF932E]/30 flex items-center justify-center">
+                  {item.icon}
+                </div>
+                <h3 className="text-lg font-display font-semibold text-white">{item.title}</h3>
+                <p className="text-sm text-neutral-400 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Compact KPI Impact Strip linking to /about */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-8 border-t border-white/10">
+            {keyStats.map((stat) => (
+              <div key={stat.label}>
+                <div className="text-3xl sm:text-4xl font-display font-semibold text-white">
+                  {stat.value}
+                </div>
+                <div className="text-xs sm:text-sm text-neutral-400 mt-1">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 2: FEATURED SERVICES PREVIEW → /services (BLACK BAND)
+         ===================================================================== */}
+      <section className="bg-black py-24 border-b border-white/[0.06]">
+        <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="space-y-3 max-w-2xl">
+              <p className="text-xs font-display font-medium tracking-[0.24em] text-[#FF932E] uppercase">
+                What We Do
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-display font-semibold text-white tracking-tight">
+                Comprehensive Digital & IT Solutions
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                From Badhella Arcade Mall in Mutare, we deliver 10 core digital, software, and retail POS disciplines for Zimbabwean enterprises.
+              </p>
+            </div>
+            <button
+              onClick={() => onNavigate('services')}
+              className="self-start md:self-auto px-6 py-3 rounded-full bg-brand-gradient text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-transform hover:scale-[1.02] cursor-pointer shrink-0"
+            >
+              <span>Explore All {SERVICES.length} Services</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredServices.map((service) => (
+              <div
+                key={service.id}
+                className="group bg-[#111111] border border-white/[0.08] hover:border-[#FF932E]/50 rounded-2xl p-7 transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+              >
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-gradient opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-full bg-black border border-white/10 group-hover:border-[#FF932E]/40 flex items-center justify-center transition-colors">
+                      {getServiceIcon(service.iconName || '', 'w-5 h-5 text-[#FF932E]')}
+                    </div>
+                    <span className="text-xs font-display font-medium text-neutral-500 group-hover:text-[#FF932E] transition-colors">
+                      {service.number}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    <h3 className="text-lg font-display font-semibold text-white group-hover:text-[#FF932E] transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-neutral-400 leading-relaxed">
+                      {service.shortDesc}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-5 mt-6 border-t border-white/[0.08] flex items-center justify-between">
+                  <button
+                    onClick={() => onNavigate('services', service.id)}
+                    className="text-xs font-semibold text-neutral-200 hover:text-[#FF932E] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <span>Discover More</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#FF932E]" />
+                  </button>
+
+                  <button
+                    onClick={() =>
+                      openWhatsApp(`Hello! I'm interested in learning more about your ${service.title} service.`)
+                    }
+                    className="w-8 h-8 rounded-full bg-white/[0.05] hover:bg-[#25D366]/20 text-neutral-400 hover:text-[#25D366] flex items-center justify-center transition-colors cursor-pointer"
+                    title="Inquire via WhatsApp"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 3: PACKAGES OVERVIEW → /packages (CHARCOAL BAND)
+         ===================================================================== */}
+      <section className="bg-[#111111] py-24 border-b border-white/[0.06]">
+        <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <p className="text-xs font-display font-medium tracking-[0.24em] text-[#FF932E] uppercase">
+                Transparent Investment
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-display font-semibold text-white tracking-tight">
+                Zimbabwe Web Packages
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                Fixed, upfront pricing in USD or ZiG — with zero hidden subscription traps.
+              </p>
+            </div>
+            <button
+              onClick={() => onNavigate('packages')}
+              className="self-start md:self-auto px-6 py-3 rounded-full bg-white/[0.07] hover:bg-white/[0.13] border border-white/10 text-xs sm:text-sm font-medium text-white inline-flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Compare All Packages & FAQ</span>
+              <ArrowRight className="w-4 h-4 text-[#FF932E]" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {WEB_PACKAGES.map((pkg) => {
+              const isCustom = pkg.price === 0;
+              return (
+                <div
+                  key={pkg.id}
+                  onClick={() => onNavigate('packages')}
+                  className={`rounded-2xl p-7 flex flex-col justify-between cursor-pointer transition-all ${
+                    pkg.popular
+                      ? 'bg-[#181818] border border-[#FF932E]'
+                      : 'bg-[#161616] border border-white/[0.08] hover:border-white/25'
+                  }`}
+                >
+                  <div className="space-y-3">
+                    {pkg.popular && (
+                      <span className="inline-block px-3 py-0.5 rounded-full bg-brand-gradient text-white text-[10px] font-display font-semibold uppercase tracking-[0.16em]">
+                        Most Popular
+                      </span>
+                    )}
+                    <h3 className="text-lg font-display font-semibold text-white">{pkg.name}</h3>
+                    <div className="text-3xl font-display font-semibold text-[#FF932E]">
+                      {isCustom ? 'Custom Quote' : `$${pkg.price}`}
+                    </div>
+                    <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                      {pkg.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-xs text-neutral-300">
+                    <span>{pkg.deliveryTime}</span>
+                    <span className="text-[#FF932E] inline-flex items-center gap-1 font-medium">
+                      Details <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 4: FEATURED CLIENT REVIEWS → /clients (BLACK BAND)
+         ===================================================================== */}
+      <section className="bg-black py-24 border-b border-white/[0.06]">
+        <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <p className="text-xs font-display font-medium tracking-[0.24em] text-[#FF932E] uppercase">
+                Verified Client Proof
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-display font-semibold text-white tracking-tight">
+                Trusted by Zimbabwean Leaders
+              </h2>
+            </div>
+            <button
+              onClick={() => onNavigate('portfolio')}
+              className="self-start md:self-auto px-6 py-3 rounded-full bg-white/[0.07] hover:bg-white/[0.13] border border-white/10 text-xs sm:text-sm font-medium text-white inline-flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+            >
+              <span>View All 11 Clients & Reviews</span>
+              <ArrowRight className="w-4 h-4 text-[#FF932E]" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredReviews.map((review) => (
+              <div
+                key={review.id}
+                className="bg-[#111111] border border-white/[0.08] rounded-2xl p-7 flex flex-col justify-between space-y-6"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center gap-0.5 text-[#FF932E]">
+                    {[...Array(review.rating)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 fill-[#FF932E]" />
+                    ))}
+                  </div>
+                  <p className="text-sm text-neutral-300 leading-relaxed">“{review.content}”</p>
+                </div>
+                <div className="pt-4 border-t border-white/[0.08]">
+                  <div className="text-sm font-display font-semibold text-white">
+                    {review.clientName}
+                  </div>
+                  <div className="text-xs text-[#FF932E] mt-0.5">{review.company}</div>
+                  <div className="text-xs text-neutral-500">{review.role}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 5: FINAL PROJECT CTA → /quote & /contact (CHARCOAL BAND)
+         ===================================================================== */}
+      <section className="bg-[#111111] py-20">
+        <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="rounded-3xl bg-black border border-[#FF932E]/50 p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-2xl">
+              <p className="text-xs font-display font-medium tracking-[0.24em] text-[#FF932E] uppercase">
+                Ready to Start Your Project?
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-display font-semibold text-white">
+                Let’s Build Something Exceptional Together
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                Visit us at <strong className="text-neutral-200">Shop 3, Badhella Arcade Mall, Mutare</strong> or generate an instant itemized PDF quotation online.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                onClick={() => onNavigate('quote')}
+                className="px-7 py-3.5 rounded-full bg-brand-gradient text-white text-xs sm:text-sm font-semibold tracking-wide inline-flex items-center gap-2 transition-transform hover:scale-[1.02] cursor-pointer"
+              >
+                <span>Get a Quotation</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => onNavigate('contact')}
+                className="px-7 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <MapPin className="w-4 h-4 text-[#FF932E]" />
+                <span>Contact & Directions</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
